@@ -1,0 +1,1127 @@
+/* ==================================================
+   LOGOS | BIBLICAL GREEK
+   Main Application Stylesheet
+   Version 2.0 — Smart Study & Exam Preparation
+
+   TABLE OF CONTENTS
+   --------------------------------------------------
+   01. Design Variables
+   02. Global Styles
+   03. Application Frame
+   04. Header and Branding
+   05. Typography
+   06. Cards and Panels
+   07. Buttons
+   08. Home Study Pathways
+   09. Layout Utilities
+   10. Forms and Inputs
+   11. Footer Navigation
+   12. Login and Registration
+   13. Greek Text and Keyboard
+   14. Answer Feedback
+   15. Grammar Tables
+   16. Chapter Selection
+   17. Progress Tracking
+   18. Responsive Design
+   19. Study Screen Refinements
+   20. Grammar Library
+   21. Progress Dashboard
+   ================================================== */
+
+
+/* ==================================================
+   01. DESIGN VARIABLES
+   Change these values to customize the entire app.
+   ================================================== */
+
+:root {
+
+    /* Primary Brand Colors */
+    --green: #194b3e;
+    --cream: #f6f3e9;
+    --gold: #f2d17e;
+    --wine: #84283e;
+
+    /* Supporting Colors */
+    --white: #ffffff;
+    --muted: #58685e;
+    --pale: #e5ebe3;
+    --review: #f5e5b4;
+    --light-text: #dce7dd;
+
+    /* Borders and Accessibility */
+    --input-border: #9da99e;
+    --table-border: #ccd6cc;
+    --nav-border: #477264;
+    --focus-color: #b77912;
+
+    /* Application Dimensions */
+    --app-width: 560px;
+    --frame-width: 8px;
+    --desktop-frame-width: 10px;
+
+    /* Rounded Corners */
+    --radius-small: 8px;
+    --radius-medium: 9px;
+    --radius-large: 14px;
+    --radius-frame: 24px;
+
+    /* Typography */
+    --font-main: system-ui, -apple-system,
+                 "Segoe UI", sans-serif;
+
+    --font-greek: Georgia, serif;
+
+    /* Font Sizes */
+    --font-body: 16px;
+    --font-heading: 29px;
+    --font-subheading: 19px;
+    --font-brand: 30px;
+    --font-greek-size: 32px;
+
+    /* Content Spacing */
+    --content-padding: 20px;
+    --card-padding: 16px;
+}
+
+
+/* ==================================================
+   02. GLOBAL STYLES
+   Basic settings for the entire application.
+   ================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+
+    height: 100vh;
+    height: 100dvh;
+
+    background: var(--green);
+    color: var(--green);
+
+    font-family: var(--font-main);
+    font-size: var(--font-body);
+    line-height: 1.45;
+
+    /* Prevent the entire application from scrolling */
+    overflow: hidden;
+}
+
+/* Keep form typography consistent */
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* Hide inactive application screens */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==================================================
+   03. APPLICATION FRAME
+   Green outer border and scrolling content area.
+   ================================================== */
+
+.app {
+    width: 100%;
+    max-width: var(--app-width);
+
+    /* Fill the available browser height */
+    height: 100vh;
+    height: 100dvh;
+
+    margin: 0 auto;
+
+    background: var(--cream);
+
+    /* Forest-green outer frame */
+    border: var(--frame-width) solid var(--green);
+
+    /* Header, content and footer layout */
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+
+/* MAIN CONTENT AREA
+   Only this section scrolls.
+   Header and footer remain visible. */
+
+main {
+    flex: 1 1 auto;
+
+    min-height: 0;
+    min-width: 0;
+
+    padding: 14px var(--content-padding) 24px;
+
+    background: var(--cream);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Prevent scrolling outside the application */
+    overscroll-behavior-y: contain;
+
+    /* Smooth scrolling support on iOS */
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* ==================================================
+   04. HEADER AND BRANDING
+   Permanent forest-green header.
+   ================================================== */
+
+header {
+
+    /* Prevent the header from shrinking */
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 12px var(--content-padding) 16px;
+
+    /* Account for mobile safe areas */
+    padding-top: max(12px, env(safe-area-inset-top));
+
+    background: var(--green);
+    color: var(--gold);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    border: none;
+
+    z-index: 10;
+}
+
+
+/* Logos Greek wordmark */
+
+.brand {
+    color: var(--white);
+
+    font-size: var(--font-brand);
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+
+/* ==================================================
+   05. TYPOGRAPHY
+   Headings, paragraphs and supporting text.
+   ================================================== */
+
+/* Primary page headings */
+
+h1 {
+    font-size: var(--font-heading);
+    line-height: 1.2;
+
+    margin: 8px 0;
+}
+
+
+/* Secondary headings */
+
+h2 {
+    font-size: var(--font-subheading);
+
+    margin: 0 0 5px;
+}
+
+
+/* Standard paragraphs */
+
+p {
+    margin: 5px 0 12px;
+}
+
+
+/* Small uppercase section labels */
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+
+    color: var(--wine);
+
+    text-transform: uppercase;
+}
+
+
+/* Supporting descriptions */
+
+.muted,
+small {
+    color: var(--muted);
+}
+
+
+/* Burgundy accent text */
+
+.wine {
+    color: var(--wine);
+}
+
+
+/* ==================================================
+   06. CARDS AND PANELS
+   Clean, rounded and borderless study cards.
+   ================================================== */
+
+/* Standard white study card */
+
+.panel {
+    background: var(--white);
+
+    border: none;
+    border-radius: var(--radius-large);
+
+    padding: var(--card-padding);
+    margin: 10px 0;
+}
+
+
+/* Forest-green featured panels */
+
+.dark {
+    background: var(--green);
+    color: var(--white);
+}
+
+
+/* Supporting text inside green panels */
+
+.dark small,
+.dark .muted {
+    color: var(--light-text);
+}
+
+
+/* Gold section labels inside green panels */
+
+.dark .eyebrow {
+    color: var(--gold);
+}
+
+
+/* Soft gold review panels */
+
+.review {
+    background: var(--review);
+}
+
+
+/* ==================================================
+   07. BUTTONS
+   Primary, secondary and gold action buttons.
+   ================================================== */
+
+/* Standard green button */
+
+button {
+    cursor: pointer;
+
+    border: none;
+    border-radius: var(--radius-medium);
+
+    min-height: 44px;
+
+    padding: 10px 14px;
+
+    background: var(--green);
+    color: var(--white);
+
+    font-weight: 650;
+
+    transition:
+        background-color 0.15s ease,
+        opacity 0.15s ease;
+}
+
+
+/* Gold action button */
+
+button.gold {
+    background: var(--gold);
+    color: var(--green);
+}
+
+
+/* Pale-green secondary button */
+
+button.secondary {
+    background: var(--pale);
+    color: var(--green);
+}
+
+
+/* Text-only link button */
+
+button.link {
+    background: transparent;
+    color: var(--green);
+
+    text-decoration: underline;
+}
+
+
+/* Disabled buttons */
+
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+
+/* Full-width buttons */
+
+.wide {
+    width: 100%;
+}
+
+
+/* Accessibility focus indicator
+   Only appears during keyboard-style navigation.
+   This is not a permanent card outline. */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+
+/* ==================================================
+   08. HOME STUDY PATHWAYS
+   Learn, Practice and Review cards.
+   ================================================== */
+
+.path {
+    display: block;
+
+    width: 100%;
+
+    text-align: left;
+
+    color: var(--green);
+    font-weight: 400;
+
+    border: none;
+}
+
+
+/* Pathway headings */
+
+.path h2 {
+    display: inline-block;
+
+    margin-right: 12px;
+}
+
+
+/* Pathway action text */
+
+.path strong {
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 14px;
+}
+
+
+/* Pathway subtitles */
+
+.path small {
+    font-size: 12px;
+}
+
+
+/* Pathway descriptions */
+
+.path p {
+    font-size: 14px;
+
+    margin: 4px 0;
+}
+
+
+/* ==================================================
+   09. LAYOUT UTILITIES
+   Reusable alignment and spacing classes.
+   ================================================== */
+
+/* Horizontal groups of buttons or fields */
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+/* Equal-width items within a row */
+
+.row > * {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* Centered text */
+
+.center {
+    text-align: center;
+}
+
+
+/* ==================================================
+   10. FORMS AND INPUTS
+   Translation answers, settings and parsing fields.
+   ================================================== */
+
+/* Form labels */
+
+label {
+    display: block;
+
+    font-weight: 650;
+
+    margin: 10px 0 4px;
+}
+
+
+/* Standard input fields */
+
+input,
+select,
+textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    background: var(--white);
+    color: var(--green);
+
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-small);
+}
+
+
+/* Translation answer boxes */
+
+textarea {
+    min-height: 90px;
+
+    resize: vertical;
+}
+
+
+/* ==================================================
+   11. FOOTER NAVIGATION
+   Permanent forest-green navigation bar.
+   ================================================== */
+
+nav {
+
+    /* Footer remains below the scrolling content */
+    flex: 0 0 auto;
+
+    position: relative;
+
+    width: 100%;
+
+    display: flex;
+    align-items: stretch;
+
+    gap: 2px;
+
+    background: var(--green);
+
+    border-top: 1px solid var(--nav-border);
+
+    padding: 6px 5px 10px;
+
+    /* iPhone home indicator safe area */
+    padding-bottom:
+        max(10px, env(safe-area-inset-bottom));
+
+    z-index: 10;
+}
+
+
+/* Default navigation tab */
+
+nav button {
+    flex: 1;
+
+    min-width: 0;
+    min-height: 48px;
+
+    background: transparent;
+    color: var(--white);
+
+    border: none;
+    border-radius: var(--radius-medium);
+
+    font-size: 24px;
+    line-height: 1.2;
+
+    padding: 5px 3px;
+}
+
+
+/* Navigation text labels */
+
+nav small {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    color: inherit;
+}
+
+
+/* Selected navigation tab */
+
+nav button.active {
+    background: var(--gold);
+    color: var(--green);
+}
+
+
+/* ==================================================
+   12. LOGIN AND REGISTRATION
+   Welcome screens and profile forms.
+   ================================================== */
+
+/* Ichthys Brand Emblem */
+
+.fish {
+    display: block;
+    width: 96px;
+    height: auto;
+    margin: 24px auto 20px;
+}
+
+
+.auth { margin-top: 32px; }
+.auth input { background: var(--gold); }
+.auth label { color: var(--white); }
+
+/* ==================================================
+   13. GREEK TEXT AND KEYBOARD
+   Greek vocabulary, translations and special letters.
+   ================================================== */
+
+/* Greek word and sentence display */
+
+.greek {
+    font-family: var(--font-greek);
+    font-size: var(--font-greek-size);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* On-screen Greek keyboard */
+
+.keyboard {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 4px;
+
+    margin: 10px 0;
+}
+
+
+/* Individual Greek keyboard keys */
+
+.keyboard button {
+    min-width: 34px;
+
+    padding: 6px;
+
+    background: var(--pale);
+    color: var(--green);
+}
+
+
+/* ==================================================
+   14. ANSWER FEEDBACK
+   Translation and parsing response panels.
+   ================================================== */
+
+.feedback {
+    padding: 12px;
+    margin: 12px 0;
+
+    background: var(--pale);
+
+    border: none;
+    border-radius: var(--radius-medium);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   15. GRAMMAR TABLES
+   Declensions, conjugations and reference charts.
+   ================================================== */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+
+/* Table cells and headings */
+
+td,
+th {
+    padding: 8px;
+
+    border-bottom: 1px solid var(--table-border);
+
+    text-align: left;
+}
+
+
+/* ==================================================
+   16. CHAPTER SELECTION
+   Borderless chapter buttons and progress labels.
+   ================================================== */
+
+.chapter {
+    display: block;
+
+    width: 100%;
+
+    text-align: left;
+
+    background: var(--white);
+    color: var(--green);
+
+    border: none;
+    border-radius: var(--radius-medium);
+
+    margin: 6px 0;
+}
+
+
+/* Chapter progress description */
+
+.chapter small {
+    display: block;
+}
+
+
+/* ==================================================
+   17. PROGRESS TRACKING
+   Vocabulary mastery and activity progress.
+   ================================================== */
+
+progress {
+    width: 100%;
+
+    accent-color: var(--green);
+}
+
+
+/* ==================================================
+   18. RESPONSIVE DESIGN
+   Mobile and desktop browser adjustments.
+   ================================================== */
+
+
+/* SMALL MOBILE SCREENS
+   -------------------------------------------------- */
+
+@media (max-width: 380px) {
+
+    :root {
+        --content-padding: 14px;
+        --frame-width: 5px;
+
+        --font-heading: 25px;
+        --font-brand: 27px;
+    }
+
+    header {
+        gap: 12px;
+    }
+
+    nav button {
+        font-size: 21px;
+    }
+
+    nav small {
+        font-size: 10px;
+    }
+
+}
+
+
+/* TABLETS AND DESKTOP BROWSERS
+   -------------------------------------------------- */
+
+@media (min-width: 600px) {
+
+    /* Soft background outside the application */
+
+    body {
+        background: var(--pale);
+    }
+
+
+    /* Rounded forest-green application frame */
+
+    .app {
+        margin: 16px auto;
+
+        height: calc(100vh - 32px);
+        height: calc(100dvh - 32px);
+
+        border-width: var(--desktop-frame-width);
+        border-radius: var(--radius-frame);
+
+        overflow: hidden;
+
+        box-shadow: 0 8px 28px #194b3e26;
+    }
+
+
+    /* Keep header within the rounded frame */
+
+    header {
+        padding-top: 14px;
+    }
+
+
+    /* Scrolling study content */
+
+    main {
+        padding: 18px 24px 24px;
+    }
+
+
+    /* Footer stays inside the application */
+
+    nav {
+        width: 100%;
+
+        padding: 8px 6px 10px;
+    }
+
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY
+   -------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    button {
+        transition: none;
+    }
+
+}
+
+
+/* ==================================================
+   19. STUDY SCREEN REFINEMENTS
+   Translation and parsing layouts
+   ================================================== */
+.study-top, .study-meta { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--muted); font-size:13px; }
+.study-top .link { padding-left:0; text-decoration:none; }
+.direction-tabs { display:flex; gap:4px; padding:4px; background:var(--pale); border-radius:var(--radius-medium); margin:12px 0; }
+.direction-tabs button { flex:1; background:transparent; color:var(--green); font-size:14px; min-width:0; }
+.direction-tabs button.selected { background:var(--white); box-shadow:0 1px 4px #194b3e18; }
+.study-prompt { padding:20px; }
+.study-prompt .greek, .english-prompt { margin-top:8px; }
+.english-prompt { font-size:23px; font-weight:600; }
+.study-form label { margin-top:0; }
+.study-form textarea { margin-bottom:12px; }
+.keyboard-wrap { margin-bottom:12px; }
+.keyboard-wrap summary { font-weight:650; cursor:pointer; }
+.parse-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.parse-grid select { min-width:0; }
+.feedback.is-correct { background:var(--pale); }
+.feedback.needs-review { background:var(--review); }
+.grade-line { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--table-border); font-size:14px; }
+@media(max-width:360px) { .parse-grid { grid-template-columns:1fr; } }
+
+/* ==================================================
+   20. GRAMMAR LIBRARY AND RECALL PRACTICE
+   ================================================== */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.grammar-panel {
+    padding: 0;
+    overflow: hidden;
+}
+
+.grammar-scroll {
+    overflow-x: auto;
+}
+
+.grammar-table {
+    font-size: 14px;
+}
+
+.grammar-table th,
+.grammar-table td {
+    padding: 12px 8px;
+    vertical-align: middle;
+}
+
+.grammar-table thead th {
+    background: var(--green);
+    color: var(--white);
+    font-size: 12px;
+}
+
+.grammar-table tbody th {
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.grammar-table tbody tr:nth-child(even) {
+    background: #f3f5ef;
+}
+
+.grammar-table tbody tr:last-child > * {
+    border-bottom: none;
+}
+
+.chart-answer[lang="grc"] {
+    font-family: var(--font-greek);
+    font-size: 18px;
+}
+
+.recall-cell {
+    width: 100%;
+    background: var(--pale);
+    color: var(--green);
+    font-size: 12px;
+    padding: 8px 4px;
+}
+
+.chart-answer.revealed {
+    background: var(--review);
+}
+
+.grammar-note p {
+    margin-bottom: 0;
+}
+
+.grammar-disclaimer {
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* ==================================================
+   21. PROGRESS DASHBOARD
+   Real local study data and chapter-level word counts
+   ================================================== */
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.metric {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    min-width: 0;
+}
+
+.metric strong {
+    font-size: 26px;
+    line-height: 1.15;
+}
+
+.metric strong span {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.week-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    margin: 16px 0;
+    text-align: center;
+}
+
+.day-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.day-count {
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.day-track {
+    height: 94px;
+    width: 100%;
+    max-width: 28px;
+    background: var(--pale);
+    display: flex;
+    align-items: flex-end;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.day-bar {
+    width: 100%;
+    background: var(--green);
+    border-radius: 5px 5px 0 0;
+}
+
+.day-bar.untracked {
+    background: repeating-linear-gradient(135deg, #dce4da, #dce4da 4px, #f5f6f2 4px, #f5f6f2 8px);
+}
+
+.skill-row {
+    padding: 12px 0;
+    border-top: 1px solid var(--table-border);
+}
+
+.skill-row .link {
+    text-align: left;
+    padding-left: 0;
+    font-size: 13px;
+}
+
+.chapter-breakdown {
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.chapter-progress {
+    background: var(--cream);
+    padding: 12px;
+}
+
+.chapter-progress span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.chapter-progress small {
+    margin: 4px 0;
+}
+
+@media (max-width: 380px) {
+    .metric { padding: 12px; }
+    .metric strong { font-size: 23px; }
+    .grammar-table th, .grammar-table td { padding: 10px 6px; }
+    .chart-answer[lang="grc"] { font-size: 16px; }
+    .direction-tabs button { padding: 8px 4px; font-size: 12px; }
+}
+
+/* ==================================================
+   22. GRAMMAR FLASHCARDS AND FILL-IN-THE-BLANK
+   ================================================== */
+.grammar-flashcard {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+}
+.grammar-card-question { font-size: 19px; }
+.grammar-test-table { min-width: 0; table-layout: fixed; }
+.grammar-test-table th, .grammar-test-table td { padding: 8px 4px; overflow-wrap: anywhere; }
+.grammar-test-table th:first-child { width: 29%; }
+.grammar-blank { min-width: 0; padding: 10px 5px; font-size: 16px; }
+.grammar-cell-result { display: block; margin-top: 5px; overflow-wrap: anywhere; }
+.grammar-right { color: var(--green); }
+.grammar-wrong { color: var(--wine); }
+.grammar-keys { margin: 16px 0; }
+
+/* ==================================================
+   END OF STYLESHEET
+
+   LOGOS | BIBLICAL GREEK
+   Grow in the language of Scripture.
+   ================================================== */
+
+/* 23. VOCABULARY FOUR-CHOICE QUIZ */
+.quiz-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:14px 0; }
+.quiz-choice { background:var(--white); color:var(--green); border:0; border-radius:14px; min-height:100px; padding:14px 10px; overflow-wrap:anywhere; }
+.quiz-choice small { display:block; margin-bottom:8px; }
+.quiz-choice:disabled { opacity:1; }
+.quiz-choice.quiz-correct { background:var(--green); color:var(--white); }
+.quiz-choice.quiz-wrong { background:var(--wine); color:var(--white); }
+.quiz-choice.quiz-correct small,.quiz-choice.quiz-wrong small { color:inherit; }
+.quiz-greek { font-family:var(--font-greek); font-size:20px; }
+
+/* 24. Smart study, exams and mistake bank */
+.smart-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; }
+.smart-grid select { width:100%; min-width:0; }
+.smart-check { display:flex; align-items:center; gap:10px; padding:9px 0; }
+.smart-check input { width:auto; flex:none; accent-color:var(--green); }
+.smart-mistake { padding:12px 0; border-bottom:1px solid #e5ebe3; overflow-wrap:anywhere; }
+.smart-mistake p { margin:5px 0; }
+#smart-setup label, #smart-answer label { margin-bottom:10px; }
+
+/* 25. SMART STUDY BUTTON SPACING */
+.panel > button[data-action="smart-config"].wide {
+    display: block;
+    width: 100%;
+}
+.panel > button[data-action="smart-config"].wide + button[data-action="smart-config"].wide {
+    margin-top: 12px !important;
+}
